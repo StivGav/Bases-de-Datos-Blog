@@ -54,15 +54,17 @@ class Favorito(db.Model):
     planeta_id: Mapped[int] = mapped_column(
         ForeignKey("planeta.id"), nullable=True)
 
+    tipo: Mapped[str] = mapped_column(String(20), nullable=False)
+
     user: Mapped["User"] = relationship(back_populates="favorites")
+    personaje: Mapped["Personaje"] = relationship()
+    planeta: Mapped["Planeta"] = relationship()
 
     def serialize(self):
         return {
             "id": self.id,
             "user_id": self.user_id,
             "personaje_id": self.personaje_id,
-            "planeta_id": self.planeta_id
+            "planeta_id": self.planeta_id,
+            "tipo": self.tipo
         }
-
-
-
